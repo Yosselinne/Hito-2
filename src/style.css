@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 1.5rem 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.left-column, .right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step-card {
+  background-color: #1e293b;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.sticky-form {
+  position: sticky;
+  top: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 0.5rem;
+  color: #38bdf8;
+}
+
+.hint-text {
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Grilla de Películas */
+.grid-movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.movie-card {
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.movie-card.selected-movie {
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.movie-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.movie-price {
+  font-size: 1rem;
+  color: #22c55e;
+}
+
+.btn-select-movie {
+  margin-top: auto;
+  padding: 0.5rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.movie-card.selected-movie .btn-select-movie {
+  background-color: #16a34a;
+}
+
+/* Grilla de Asientos Sala A-M */
+.screen-indicator {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.screen-bar {
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 4px;
+  box-shadow: 0 0 10px #38bdf8;
+  margin-bottom: 0.2rem;
+}
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.row-label {
+  width: 20px;
+  font-weight: bold;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.seat-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 0.75rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  background-color: #16a34a;
+  color: white;
+}
+
+.seat-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.seat-btn.selected {
+  background-color: #3b82f6 !important;
+  box-shadow: 0 0 6px #60a5fa;
+}
+
+.seat-btn.reserved, .seat-btn:disabled {
+  background-color: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.seat-legend {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.legend-box.available { background-color: #16a34a; }
+.legend-box.selected { background-color: #3b82f6; }
+.legend-box.reserved { background-color: #475569; }
+
+/* Formulario */
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #fff;
+}
+
+.total-box {
+  background: #0f172a;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  border: 1px dashed #38bdf8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.total-box strong {
+  font-size: 1.3rem;
+  color: #22c55e;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.error-text {
+  color: #ef4444;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.success-text {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+  padding: 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+}

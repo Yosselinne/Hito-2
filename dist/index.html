@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMax - Reserva de Entradas</title>
+  <script type="module" crossorigin src="/assets/index-zOp3qma5.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DKUMoUO7.css">
+</head>
+<body>
+<header>
+  <h1>🎬 CineMax - Reserva de Entradas</h1>
+</header>
+
+<main class="container">
+  <!-- Columna Izquierda: Cartelera y Mapa de Sala -->
+  <section class="left-column">
+    <!-- Paso 1: Películas -->
+    <div class="step-card">
+      <h2>1. Selecciona tu Película</h2>
+      <div id="contenedor-peliculas" class="grid-movies">
+        <!-- Inyección dinámica de películas -->
+      </div>
+    </div>
+
+    <!-- Paso 2: Sala de Asientos -->
+    <div class="step-card" id="seccion-sala">
+      <h2>2. Selecciona tus Asientos (Filas A - M)</h2>
+      <p id="sala-instruccion" class="hint-text">Selecciona una película primero para habilitar la sala.</p>
+      <div id="contenedor-sala"></div>
+
+      <div class="seat-legend">
+        <div><span class="legend-box available"></span> Disponible</div>
+        <div><span class="legend-box selected"></span> Seleccionado</div>
+        <div><span class="legend-box reserved"></span> Ocupado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Columna Derecha: Formulario y Total a Pagar -->
+  <section class="right-column">
+    <div class="step-card sticky-form">
+      <h2>3. Resumen y Confirmación</h2>
+      <form id="form-reserva">
+        <div class="form-group">
+          <label for="txt-pelicula">Película Seleccionada:</label>
+          <input type="text" id="txt-pelicula" placeholder="Ninguna película seleccionada" readonly required />
+        </div>
+
+        <div class="form-group">
+          <label for="txt-nombre">Nombre del Cliente:</label>
+          <input type="text" id="txt-nombre" placeholder="Ej. Juan Pérez" required />
+        </div>
+
+        <div class="form-group">
+          <label for="txt-cantidad">Cantidad de Entradas:</label>
+          <input type="number" id="txt-cantidad" min="1" max="10" value="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="txt-asiento">Asientos Seleccionados:</label>
+          <input type="text" id="txt-asiento" placeholder="Selecciona en el mapa" readonly required />
+        </div>
+
+        <!-- Total a Pagar -->
+        <div class="total-box">
+          <span>Total a Pagar:</span>
+          <strong id="lbl-total">$0</strong>
+        </div>
+
+        <div id="bloque-error" class="error-text"></div>
+        <div id="bloque-exito" class="success-text"></div>
+
+        <button type="submit" id="btn-submit" class="btn-primary">Confirmar Reserva</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
